@@ -32,7 +32,9 @@ class mollieHttpClient
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
         $server_output = curl_exec($ch);
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         if($parse) {
             return json_decode($server_output, true);
@@ -65,7 +67,9 @@ class mollieHttpClient
         curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
 
         $server_output = curl_exec($ch);
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
         if($parse) {
             return json_decode($server_output, true);
         }else{
