@@ -98,7 +98,7 @@ final class CurlMollieHttpAdapter implements \Mollie\Api\HttpAdapter\MollieHttpA
             throw new \Mollie\Api\Exceptions\ApiException($curlErrorMessage);
         }
         $statusCode = \curl_getinfo($curl, \CURLINFO_RESPONSE_CODE);
-        \curl_close($curl);
+        if (PHP_MAJOR_VERSION < 8) { \curl_close($curl); }
         return $this->parseResponseBody($response, $statusCode, $httpBody);
     }
     /**
